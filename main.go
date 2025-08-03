@@ -6,13 +6,12 @@ import (
 )
 
 func main() {
-	home()
+	hola_mundo()
 }
 
-func home() {
+func hola_mundo() {
 	fmt.Println("\n====================================================")
 	fmt.Println("=== HOLA MUNDO - MIA PROJECT ===")
-	fmt.Println("Hola Mundo!")
 	fmt.Println("Bienvenido al proyecto MIA - GoDisk")
 	fmt.Println("Proyecto 1 - Segundo Semestre 2025")
 	fmt.Println("====================================================\n")
