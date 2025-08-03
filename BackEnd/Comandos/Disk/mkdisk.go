@@ -4,16 +4,16 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"math/rand"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
 	"time"
-	"math/rand"
 
-	utils "BackEnd/Utils"
-	structures "BackEnd/Estructuras"
+	Estructuras "MIA/BackEnd/estructuras"
+	Utils       "MIA/BackEnd/utils"
 )
 
 // Constantes  unit/fit
@@ -31,7 +31,7 @@ type MkDisk struct {
 	/* Dimensional (K o M) */
 	unit string
 	/* Ajuste (BF, FF, WF) */
-	fit  string
+	fit string
 	/* Ruta del disco */
 	path string
 }
@@ -116,7 +116,7 @@ func commandMkdisk(mkdisk *MkDisk, outputBuffer *bytes.Buffer) error {
 	fmt.Fprintf(outputBuffer, "Creando disco con tamaño: %d %s\n", mkdisk.size, mkdisk.unit)
 
 	// Convertir el tamaño a bytes
-	sizeBytes, err := utils.ConvertToBytes(mkdisk.size, mkdisk.unit)
+	sizeBytes, err := Utils.ConvertirABytes(mkdisk.size, mkdisk.unit)
 	if err != nil {
 		fmt.Fprintln(outputBuffer, "Error convirtiendo el tamaño:", err)
 		return err
@@ -182,12 +182,12 @@ func createMBR(mkdisk *MkDisk, sizeBytes int, outputBuffer *bytes.Buffer) error 
 	defer file.Close()
 
 	// Crear el MBR con los valores proporcionados
-	mbr := &structures.MBR{
+	mbr := &Estructuras.MBR{
 		MbrSize:          int32(sizeBytes),
 		MbrCreacionDate:  float32(time.Now().Unix()),
 		MbrDiskSignature: rand.Int31(),
 		MbrDiskFit:       [1]byte{mkdisk.fit[0]},
-		MbrPartitions: [4]structures.Partition{
+		MbrPartitions: [4]Estructuras.Partition{
 			{Part_status: [1]byte{'0'}, Part_type: [1]byte{'0'}, Part_fit: [1]byte{'0'}, Part_start: -1, Part_size: -1, Part_name: [16]byte{}, Part_correlative: -1, Part_id: [4]byte{}},
 			{Part_status: [1]byte{'0'}, Part_type: [1]byte{'0'}, Part_fit: [1]byte{'0'}, Part_start: -1, Part_size: -1, Part_name: [16]byte{}, Part_correlative: -1, Part_id: [4]byte{}},
 			{Part_status: [1]byte{'0'}, Part_type: [1]byte{'0'}, Part_fit: [1]byte{'0'}, Part_start: -1, Part_size: -1, Part_name: [16]byte{}, Part_correlative: -1, Part_id: [4]byte{}},
