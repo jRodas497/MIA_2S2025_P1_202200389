@@ -2,7 +2,7 @@ package analizador
 
 import (
 	// comandos "MIA/BackEnd/comandos"
-	discos "MIA/BackEnd/comandos/Disk"
+	discos "MIA/BackEnd/comandos/disk"
 	// usuarios "MIA/BackEnd/comandos/usuarios"
 	"errors"
 	"fmt"
@@ -49,11 +49,12 @@ var mapaComandos = map[string]func([]string) (string, error){
 		resultado, err := discos.ParserMkdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
+
+	"rmdisk": func(argumentos []string) (string, error) {
+		resultado, err := discos.ParserRmdisk(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
 	/*
-	   "rmdisk": func(argumentos []string) (string, error) {
-	       resultado, err := discos.ParserRmdisk(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
 	   "fdisk": func(argumentos []string) (string, error) {
 	       resultado, err := discos.ParserFdisk(argumentos)
 	       return fmt.Sprintf("%v", resultado), err
@@ -62,6 +63,9 @@ var mapaComandos = map[string]func([]string) (string, error){
 	       resultado, err := discos.ParserMount(argumentos)
 	       return fmt.Sprintf("%v", resultado), err
 	   },
+
+// mounted  //
+	   
 	   "mkfs": func(argumentos []string) (string, error) {
 	       resultado, err := discos.ParserMkfs(argumentos)
 	       return fmt.Sprintf("%v", resultado), err
