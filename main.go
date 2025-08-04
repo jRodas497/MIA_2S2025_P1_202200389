@@ -34,3 +34,21 @@ func hola_mundo() {
 	fmt.Println("- BackEnd/Utils/ (utilidades)")
 	fmt.Println("====================================================")
 }
+func leerComandos() {
+	fmt.Println("\nIngrese un comando o palabra (escriba 'salir' para terminar):")
+	for {
+		fmt.Print("> ")
+		var input string
+		fmt.Scanln(&input)
+		if input == "salir" {
+			fmt.Println("Saliendo del programa...")
+			break
+		}
+		fmt.Printf("Usted escribió: %s\n", input)
+		// Aquí puedes agregar la lógica para analizar el comando como en Analizador.go
+	}
+}
+
+func init() {
+	leerComandos()
+}
