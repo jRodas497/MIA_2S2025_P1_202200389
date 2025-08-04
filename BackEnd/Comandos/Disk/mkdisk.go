@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	Estructuras "MIA/BackEnd/estructuras"
-	Utils       "MIA/BackEnd/utils"
+	estructuras "MIA/BackEnd/estructuras"
+	utils       "MIA/BackEnd/utils"
 )
 
 // Constantes  unit/fit
@@ -116,7 +116,7 @@ func commandMkdisk(mkdisk *MkDisk, outputBuffer *bytes.Buffer) error {
 	fmt.Fprintf(outputBuffer, "Creando disco con tamaño: %d %s\n", mkdisk.size, mkdisk.unit)
 
 	// Convertir el tamaño a bytes
-	sizeBytes, err := Utils.ConvertirABytes(mkdisk.size, mkdisk.unit)
+	sizeBytes, err := utils.ConvertirABytes(mkdisk.size, mkdisk.unit)
 	if err != nil {
 		fmt.Fprintln(outputBuffer, "Error convirtiendo el tamaño:", err)
 		return err
@@ -182,12 +182,12 @@ func createMBR(mkdisk *MkDisk, sizeBytes int, outputBuffer *bytes.Buffer) error 
 	defer file.Close()
 
 	// Crear el MBR con los valores proporcionados
-	mbr := &Estructuras.MBR{
+	mbr := &estructuras.MBR{
 		MbrSize:          int32(sizeBytes),
 		MbrCreacionDate:  float32(time.Now().Unix()),
 		MbrDiskSignature: rand.Int31(),
 		MbrDiskFit:       [1]byte{mkdisk.fit[0]},
-		MbrPartitions: [4]Estructuras.Partition{
+		MbrPartitions: [4]estructuras.Particion{
 			{Part_status: [1]byte{'0'}, Part_type: [1]byte{'0'}, Part_fit: [1]byte{'0'}, Part_start: -1, Part_size: -1, Part_name: [16]byte{}, Part_correlative: -1, Part_id: [4]byte{}},
 			{Part_status: [1]byte{'0'}, Part_type: [1]byte{'0'}, Part_fit: [1]byte{'0'}, Part_start: -1, Part_size: -1, Part_name: [16]byte{}, Part_correlative: -1, Part_id: [4]byte{}},
 			{Part_status: [1]byte{'0'}, Part_type: [1]byte{'0'}, Part_fit: [1]byte{'0'}, Part_start: -1, Part_size: -1, Part_name: [16]byte{}, Part_correlative: -1, Part_id: [4]byte{}},
@@ -196,7 +196,7 @@ func createMBR(mkdisk *MkDisk, sizeBytes int, outputBuffer *bytes.Buffer) error 
 	}
 
 	// Serializar el MBR en el archivo usando el puntero de archivo `file`
-	err = mbr.Encode(file)
+	err = mbr.Decodificar(file)
 	if err != nil {
 		fmt.Fprintln(outputBuffer, "Error serializando el MBR en el archivo:", err)
 		return err
@@ -205,7 +205,7 @@ func createMBR(mkdisk *MkDisk, sizeBytes int, outputBuffer *bytes.Buffer) error 
 	// Agregar mensajes al buffer
 	fmt.Fprintln(outputBuffer, "MBR creado exitosamente en el disco.")
 	// Imprimir el MBR creado
-	mbr.Print()
+	mbr.Imprimir()
 	fmt.Println("===========================================================")
 
 	return nil

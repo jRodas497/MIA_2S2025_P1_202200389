@@ -6,9 +6,18 @@ import (
 )
 
 func main() {
+	// Prueba del comando mkdisk
+	/*tokens := []string{"-size=10", "-unit=M", "-fit=FF", "-path=/tmp/test.mia"}
+
+	  resultado, err := disk.ParserMkdisk(tokens)
+	  if err != nil {
+	      fmt.Printf("Error: %v\n", err)
+	      return
+	  }
+
+	  fmt.Println(resultado)*/
 	hola_mundo()
 }
-
 func hola_mundo() {
 	fmt.Println("\n====================================================")
 	fmt.Println("=== HOLA MUNDO - MIA PROJECT ===")
