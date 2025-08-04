@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	estructuras "MIA/BackEnd/estructuras"
-	utils "MIA/BackEnd/utils"
+	estructuras "backend/estructuras"
+	utils "backend/utils"
 )
 
 // Constantes  unit/fit
@@ -112,7 +112,7 @@ func ParserMkdisk(tokens []string) (string, error) {
 
 func commandMkdisk(mkdisk *MkDisk, outputBuffer *bytes.Buffer) error {
 	// Redirigir la salida a outputBuffer
-	fmt.Fprintln(outputBuffer, "======================== MKDISK ==========================")
+	fmt.Fprintln(outputBuffer, "---------------------------- MKDISK ----------------------------")
 	fmt.Fprintf(outputBuffer, "Creando disco con tamaño: %d %s\n", mkdisk.size, mkdisk.unit)
 
 	// Convertir el tamaño a bytes
@@ -136,7 +136,7 @@ func commandMkdisk(mkdisk *MkDisk, outputBuffer *bytes.Buffer) error {
 		return err
 	}
 
-	fmt.Fprintln(outputBuffer, "===========================================================")
+	fmt.Fprintln(outputBuffer, "--------------------------------------------")
 	return nil
 }
 
@@ -206,7 +206,7 @@ func createMBR(mkdisk *MkDisk, sizeBytes int, outputBuffer *bytes.Buffer) error 
 	fmt.Fprintln(outputBuffer, "MBR creado exitosamente en el disco.")
 	// Imprimir el MBR creado
 	mbr.Imprimir()
-	fmt.Println("===========================================================")
+	fmt.Println("--------------------------------------------")
 
 	return nil
 }

@@ -1,7 +1,7 @@
 package estructuras
 
 import (
-	utils "MIA/BackEnd/utils"
+	utils "backend/utils"
 	"fmt"
 	"os"
 )
