@@ -1,11 +1,11 @@
-package estructuras
+package Estructuras
 
 import (
 	"fmt"
 	"os"
 	"time"
 
-	utils "backend/utils"
+	Utils "backend/Utils"
 )
 
 type INodo struct {
@@ -24,7 +24,7 @@ type INodo struct {
 }
 
 func (inodo *INodo) Codificar(archivo *os.File, desplazamiento int64) error {
-	err := utils.EscribirAArchivo(archivo, desplazamiento, inodo)
+	err := Utils.EscribirAArchivo(archivo, desplazamiento, inodo)
 	if err != nil {
 		return fmt.Errorf("error escribiendo INodo al archivo: %w", err)
 	}
@@ -32,7 +32,7 @@ func (inodo *INodo) Codificar(archivo *os.File, desplazamiento int64) error {
 }
 
 func (inodo *INodo) Decodificar(archivo *os.File, desplazamiento int64) error {
-	err := utils.LeerDeArchivo(archivo, desplazamiento, inodo)
+	err := Utils.LeerDeArchivo(archivo, desplazamiento, inodo)
 	if err != nil {
 		return fmt.Errorf("error leyendo INodo desde archivo: %w", err)
 	}

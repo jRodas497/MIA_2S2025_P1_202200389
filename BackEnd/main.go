@@ -2,53 +2,75 @@ package main
 
 import (
 	"fmt"
-	"time"
+	"log"
+	"strings"
+	
+	Analizador "backend/Analizador"
+
+	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/cors"
 )
 
 func main() {
-	// Prueba del comando mkdisk
-	/*tokens := []string{"-size=10", "-unit=M", "-fit=FF", "-path=/tmp/test.mia"}
+	// Crear una nueva instancia de Fiber
+	app := fiber.New()
 
-	  resultado, err := disk.ParserMkdisk(tokens)
-	  if err != nil {
-	      fmt.Printf("Error: %v\n", err)
-	      return
-	  }
+	// Configurar el middleware CORS
+	app.Use(cors.New())
 
-	  fmt.Println(resultado)*/
-	hola_mundo()
-}
-func hola_mundo() {
-	fmt.Println("\n--------------------------------------------")
-	fmt.Println("--- HOLA MUNDO - MIA PROJECT ---")
-	fmt.Println("Bienvenido al proyecto MIA - GoDisk")
-	fmt.Println("Proyecto 1 - Segundo Semestre 2025")
-	fmt.Println("--------------------------------------------\n")
+	// Definir la ruta POST para recibir el comando del usuario
+	app.Post("/mia", func(c *fiber.Ctx) error {
 
-	fmt.Printf("Fecha y hora actual: %s\n", time.Now().Format("2006-01-02 15:04:05"))
 
-	fmt.Println("\n--------------------------------------------")
-	fmt.Println("Estructura del proyecto:")
-	fmt.Println("- BackEnd/Comandos/Disk/ (comandos de disco)")
-	fmt.Println("- BackEnd/Estructuras/ (estructuras de datos)")
-	fmt.Println("- BackEnd/Utils/ (utilidades)")
-	fmt.Println("--------------------------------------------")
-}
-func leerComandos() {
-	fmt.Println("\nIngrese un comando o palabra (escriba 'salir' para terminar):")
-	for {
-		fmt.Print("> ")
-		var input string
-		fmt.Scanln(&input)
-		if input == "salir" {
-			fmt.Println("Saliendo del programa...")
-			break
+		// ESTRUCTURA DE LA SOLICITUD DEL JSON A TRAVES DE API
+		type Solicitud struct {
+			Comando string `json:"comando"`
 		}
-		fmt.Printf("Usted escribió: %s\n", input)
-		// Aquí puedes agregar la lógica para analizar el comando como en Analizador.go
-	}
-}
+		// ESTRUCTURA DE LA SOLICITUD DEL JSON A TRAVES DE API
 
-func init() {
-	leerComandos()
+		var sol Solicitud
+
+		// Parsear la solicitud mediante el body como JSON
+		if err := c.BodyParser(&sol); err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"error": "JSON invalido",
+			})
+		}
+
+		// Comando del cuerpo de la solicitud
+		entrada := sol.Comando
+		fmt.Println("Entrada: ", entrada)
+
+		// Separar el comando en lineas
+		lineas := strings.Split(entrada, "\n")
+
+		// Lista para acumular las salidas
+		var resultados []string
+
+		// Analizar cada linea
+		for _, linea := range lineas {
+			// Ignorar lineas vacias
+			if strings.TrimSpace(linea) == "" {
+				continue
+			}
+
+			// Analizar la linea
+			resultado, err := Analizador.Analizador(linea)
+			if err != nil {
+				// En caso de error se almacena el mensaje de error 
+				resultado = fmt.Sprintf("Error: %s", err.Error())
+			}
+
+			// Acumular los resultados
+			resultados = append(resultados, resultado)
+		}
+
+		// Devolver una respuesta JSON con la lista de resultados
+		return c.JSON(fiber.Map{
+			"resultados": resultados,
+		})
+	})
+
+	// Iniciar el servidor en el puerto 3000
+	log.Fatal(app.Listen(":3000"))
 }

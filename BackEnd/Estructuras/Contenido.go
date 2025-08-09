@@ -1,4 +1,4 @@
-package estructuras
+package Estructuras
 
 type Contenido struct {
 	b_nombre    [12]byte //  Nombre archivo o carpeta

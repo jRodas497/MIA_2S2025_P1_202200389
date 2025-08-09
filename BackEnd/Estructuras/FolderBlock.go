@@ -1,10 +1,10 @@
-package estructuras
+package Estructuras
 
 import (
 	"fmt"
 	"os"
 
-	utils "backend/utils"
+	Utils "backend/Utils"
 )
 
 /*  Representa un bloque de carpeta de 4 contenidos  */
@@ -22,7 +22,7 @@ type FolderContent struct {
 
 /*  Serializa la estructura FolderBlock en un archivo binario en la posicion especificada  */
 func (bc *FolderBlock) Codificar(archivo *os.File, desplazamiento int64) error {
-	err := utils.EscribirAArchivo(archivo, desplazamiento, bc)
+	err := Utils.EscribirAArchivo(archivo, desplazamiento, bc)
 	if err != nil {
 		return fmt.Errorf("error escribiendo FolderBlock al archivo: %w", err)
 	}
@@ -31,7 +31,7 @@ func (bc *FolderBlock) Codificar(archivo *os.File, desplazamiento int64) error {
 
 /*  Decodificar deserializa la estructura FolderBlock desde un archivo binario en la posicion especificada  */
 func (bc *FolderBlock) Decodificar(archivo *os.File, desplazamiento int64) error {
-	err := utils.LeerDeArchivo(archivo, desplazamiento, bc)
+	err := Utils.LeerDeArchivo(archivo, desplazamiento, bc)
 	if err != nil {
 		return fmt.Errorf("error leyendo FolderBlock desde archivo: %w", err)
 	}

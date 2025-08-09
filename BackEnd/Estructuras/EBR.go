@@ -1,7 +1,7 @@
-package estructuras
+package Estructuras
 
 import (
-	utils "backend/utils"
+	Utils "backend/Utils"
 	"fmt"
 	"os"
 )
@@ -45,7 +45,7 @@ func (e *EBR) EstablecerEBR(ajuste byte, capacidad int32, inicio int32, siguient
 
 // Serialización del EBR hacia archivo en ubicación específica
 func (e *EBR) Codificar(archivo *os.File, posicion int64) error {
-	return utils.EscribirAArchivo(archivo, posicion, e)
+	return Utils.EscribirAArchivo(archivo, posicion, e)
 }
 
 /*
@@ -111,7 +111,7 @@ func Decodificar(archivo *os.File, posicion int64) (*EBR, error) {
 		return nil, fmt.Errorf("ubicación %d inaccesible para lectura de EBR", posicion)
 	}
 
-	err = utils.LeerDeArchivo(archivo, posicion, ebr)
+	err = Utils.LeerDeArchivo(archivo, posicion, ebr)
 	if err != nil {
 		return nil, err
 	}

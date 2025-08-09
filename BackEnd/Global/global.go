@@ -4,7 +4,7 @@ import (
 	"errors"
 	"os"
 
-	estructuras "backend/Estructuras"
+	Estructuras "backend/Estructuras"
 )
 
 // Carnet del estudiante
@@ -13,12 +13,12 @@ const Carnet string = "89"
 
 var (
 	// Info del usuario logueado
-	UsuarioActual       *estructuras.Usuario = nil
+	UsuarioActual       *Estructuras.Usuario = nil
 	ParticionesMontadas map[string]string    = make(map[string]string)
 )
 
 // ObtenerSuperblockParticionMontada obtiene el SuperBlock de la particion montada con el id especificado
-func ObtenerSuperblockParticionMontada(id string) (*estructuras.SuperBlock, *estructuras.Particion, string, error) {
+func ObtenerSuperblockParticionMontada(id string) (*Estructuras.SuperBlock, *Estructuras.Particion, string, error) {
 	// Obtener la ruta de la particion montada
 	ruta := ParticionesMontadas[id]
 	if ruta == "" {
@@ -33,7 +33,7 @@ func ObtenerSuperblockParticionMontada(id string) (*estructuras.SuperBlock, *est
 	defer archivo.Close()
 
 	// Crear una instancia de MBR
-	var mbr estructuras.MBR
+	var mbr Estructuras.MBR
 
 	// Deserializar la estructura MBR desde un archivo binario
 	err = mbr.Decodificar(archivo)
@@ -48,7 +48,7 @@ func ObtenerSuperblockParticionMontada(id string) (*estructuras.SuperBlock, *est
 	}
 
 	// Crear una instancia de SuperBlock
-	var sb estructuras.SuperBlock
+	var sb Estructuras.SuperBlock
 
 	// Deserializar la estructura SuperBlock desde un archivo binario
 	err = sb.Decodificar(archivo, int64(particion.Part_start))
@@ -60,7 +60,7 @@ func ObtenerSuperblockParticionMontada(id string) (*estructuras.SuperBlock, *est
 }
 
 // ObtenerParticionMontada obtiene la particion montada con el id especificado
-func ObtenerParticionMontada(id string) (*estructuras.Particion, string, error) {
+func ObtenerParticionMontada(id string) (*Estructuras.Particion, string, error) {
 	// Obtener la ruta de la particion montada
 	ruta := ParticionesMontadas[id]
 	if ruta == "" {
@@ -75,7 +75,7 @@ func ObtenerParticionMontada(id string) (*estructuras.Particion, string, error) 
 	defer archivo.Close()
 
 	// Crear una instancia de MBR
-	var mbr estructuras.MBR
+	var mbr Estructuras.MBR
 
 	// Deserializar la estructura MBR desde un archivo binario
 	err = mbr.Decodificar(archivo)
@@ -93,7 +93,7 @@ func ObtenerParticionMontada(id string) (*estructuras.Particion, string, error) 
 }
 
 // ObtenerParticionMontadaReporte obtiene el MBR y el SuperBlock de la particion montada con el id especificado
-func ObtenerParticionMontadaReporte(id string) (*estructuras.MBR, *estructuras.SuperBlock, string, error) {
+func ObtenerParticionMontadaReporte(id string) (*Estructuras.MBR, *Estructuras.SuperBlock, string, error) {
 	// Obtener la ruta de la particion montada
 	ruta := ParticionesMontadas[id]
 	if ruta == "" {
@@ -108,7 +108,7 @@ func ObtenerParticionMontadaReporte(id string) (*estructuras.MBR, *estructuras.S
 	defer archivo.Close()
 
 	// Crear una instancia de MBR
-	var mbr estructuras.MBR
+	var mbr Estructuras.MBR
 
 	// Deserializar la estructura MBR desde el archivo
 	err = mbr.Decodificar(archivo)
@@ -123,7 +123,7 @@ func ObtenerParticionMontadaReporte(id string) (*estructuras.MBR, *estructuras.S
 	}
 
 	// Crear una instancia de SuperBlock
-	var sb estructuras.SuperBlock
+	var sb Estructuras.SuperBlock
 
 	// Deserializar la estructura SuperBlock desde el archivo
 	err = sb.Decodificar(archivo, int64(particion.Part_start))

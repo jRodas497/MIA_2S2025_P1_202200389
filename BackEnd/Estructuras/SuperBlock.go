@@ -1,4 +1,4 @@
-package estructuras
+package Estructuras
 
 import (
 	"encoding/binary"
@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	utils "backend/utils"
+	Utils "backend/Utils"
 )
 
 type SuperBlock struct {
@@ -31,12 +31,12 @@ type SuperBlock struct {
 
 /*  Serializa la estructura SuperBlock en un archivo  */
 func (sb *SuperBlock) Codificar(archivo *os.File, desplazamiento int64) error {
-	return utils.EscribirAArchivo(archivo, desplazamiento, sb)
+	return Utils.EscribirAArchivo(archivo, desplazamiento, sb)
 }
 
 /*  Deserializa la estructura SuperBlock desde un archivo  */
 func (sb *SuperBlock) Decodificar(archivo *os.File, desplazamiento int64) error {
-	return utils.LeerDeArchivo(archivo, desplazamiento, sb)
+	return Utils.LeerDeArchivo(archivo, desplazamiento, sb)
 }
 
 func (sb *SuperBlock) CrearArchivoUsuarios(archivo *os.File) error {
@@ -52,7 +52,7 @@ func (sb *SuperBlock) CrearArchivoUsuarios(archivo *os.File) error {
 		I_perm:  [3]byte{'7', '7', '7'},
 	}
 
-	err := utils.EscribirAArchivo(archivo, int64(sb.S_inode_start), inodoRaiz)
+	err := Utils.EscribirAArchivo(archivo, int64(sb.S_inode_start), inodoRaiz)
 	if err != nil {
 		return fmt.Errorf("error al escribir el inodo 0: %w", err)
 	}
@@ -75,7 +75,7 @@ func (sb *SuperBlock) CrearArchivoUsuarios(archivo *os.File) error {
 	}
 
 	// Escribir el bloque raiz
-	err = utils.EscribirAArchivo(archivo, int64(sb.S_block_start), bloqueRaiz)
+	err = Utils.EscribirAArchivo(archivo, int64(sb.S_block_start), bloqueRaiz)
 	if err != nil {
 		return fmt.Errorf("error al escribir el bloque raiz: %w", err)
 	}
@@ -107,7 +107,7 @@ func (sb *SuperBlock) CrearArchivoUsuarios(archivo *os.File) error {
 	}
 
 	// Escribir el inodo de users.txt (inodo 1)
-	err = utils.EscribirAArchivo(archivo, int64(sb.S_inode_start+int32(binary.Size(inodoUsuarios))), inodoUsuarios)
+	err = Utils.EscribirAArchivo(archivo, int64(sb.S_inode_start+int32(binary.Size(inodoUsuarios))), inodoUsuarios)
 	if err != nil {
 		return fmt.Errorf("error al escribir el inodo de users.txt: %w", err)
 	}
@@ -126,7 +126,7 @@ func (sb *SuperBlock) CrearArchivoUsuarios(archivo *os.File) error {
 	copy(bloqueUsuarios.B_cont[:], textoUsuarios)
 
 	// Escribir el bloque de users.txt
-	err = utils.EscribirAArchivo(archivo, int64(sb.S_block_start+int32(binary.Size(bloqueUsuarios))), bloqueUsuarios)
+	err = Utils.EscribirAArchivo(archivo, int64(sb.S_block_start+int32(binary.Size(bloqueUsuarios))), bloqueUsuarios)
 	if err != nil {
 		return fmt.Errorf("error al escribir el bloque de users.txt: %w", err)
 	}
@@ -187,7 +187,7 @@ func (sb *SuperBlock) ImprimirInodos(ruta string) error {
 	// Deserializar todos los inodos en memoria
 	for i := int32(0); i < sb.S_inodes_count; i++ {
 		inodo := &inodos[i]
-		err := utils.LeerDeArchivo(archivo, int64(sb.S_inode_start+(i*int32(binary.Size(INodo{})))), inodo)
+		err := Utils.LeerDeArchivo(archivo, int64(sb.S_inode_start+(i*int32(binary.Size(INodo{})))), inodo)
 		if err != nil {
 			return fmt.Errorf("fallo al decodificar inodo %d: %w", i, err)
 		}
@@ -216,7 +216,7 @@ func (sb *SuperBlock) ImprimirBloques(ruta string) error {
 	// Deserializar todos los inodos en memoria
 	for i := int32(0); i < sb.S_inodes_count; i++ {
 		inodo := &inodos[i]
-		err := utils.LeerDeArchivo(archivo, int64(sb.S_inode_start+(i*int32(binary.Size(INodo{})))), inodo)
+		err := Utils.LeerDeArchivo(archivo, int64(sb.S_inode_start+(i*int32(binary.Size(INodo{})))), inodo)
 		if err != nil {
 			return fmt.Errorf("fallo al decodificar inodo %d: %w", i, err)
 		}
@@ -230,7 +230,7 @@ func (sb *SuperBlock) ImprimirBloques(ruta string) error {
 			}
 			if inodo.I_type[0] == '0' {
 				bloque := &FolderBlock{}
-				err := utils.LeerDeArchivo(archivo, int64(sb.S_block_start+(indiceBloques*sb.S_block_size)), bloque)
+				err := Utils.LeerDeArchivo(archivo, int64(sb.S_block_start+(indiceBloques*sb.S_block_size)), bloque)
 				if err != nil {
 					return fmt.Errorf("fallo al decodificar bloque carpeta %d: %w", indiceBloques, err)
 				}
@@ -238,7 +238,7 @@ func (sb *SuperBlock) ImprimirBloques(ruta string) error {
 				bloque.Imprimir()
 			} else if inodo.I_type[0] == '1' {
 				bloque := &FileBlock{}
-				err := utils.LeerDeArchivo(archivo, int64(sb.S_block_start+(indiceBloques*sb.S_block_size)), bloque)
+				err := Utils.LeerDeArchivo(archivo, int64(sb.S_block_start+(indiceBloques*sb.S_block_size)), bloque)
 				if err != nil {
 					return fmt.Errorf("fallo al decodificar bloque archivo %d: %w", indiceBloques, err)
 				}

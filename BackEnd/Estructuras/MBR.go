@@ -1,4 +1,4 @@
-package estructuras
+package Estructuras
 
 import (
 	"encoding/binary"
@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	utils "backend/utils"
+	Utils "backend/Utils"
 )
 
 /*
@@ -25,12 +25,12 @@ type MBR struct {
 
 // Codificar serializa la estructura MBR hacia el archivo
 func (mbr *MBR) Codificar(archivo *os.File) error {
-	return utils.EscribirAArchivo(archivo, 0, mbr) // Persistir MBR al inicio del archivo
+	return Utils.EscribirAArchivo(archivo, 0, mbr) // Persistir MBR al inicio del archivo
 }
 
 // Decodificar reconstruye la estructura MBR desde el archivo
 func (mbr *MBR) Decodificar(archivo *os.File) error {
-	return utils.LeerDeArchivo(archivo, 0, mbr) // Leer MBR desde el inicio del archivo
+	return Utils.LeerDeArchivo(archivo, 0, mbr) // Leer MBR desde el inicio del archivo
 }
 
 /*

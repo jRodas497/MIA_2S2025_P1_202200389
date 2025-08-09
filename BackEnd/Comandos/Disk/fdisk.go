@@ -1,8 +1,8 @@
-package disk
+package Disk
 
 import (
-	estructuras "backend/estructuras"
-	utils "backend/utils"
+	Estructuras "backend/Estructuras"
+	Utils "backend/Utils"
 	"bytes"
 	"errors"
 	"fmt"
@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-// FDisk representa el comando fdisk con sus parametros
+// FDisk representa el comando fDisk con sus parametros
 type FDisk struct {
 	capacidad int    // Dimension de la particion
 	unidad    string // Unidad de medida del dimension (K o M)
@@ -22,7 +22,7 @@ type FDisk struct {
 	nombre    string // Identificador de la particion
 }
 
-// AnalizadorFdisk procesa el comando fdisk y retorna los mensajes generados
+// AnalizadorFDisk procesa el comando fDisk y retorna los mensajes generados
 func ParserFdisk(tokens []string) (string, error) {
 	var bufferSalida bytes.Buffer
 	cmd := &FDisk{}
@@ -127,7 +127,7 @@ func ejecutarComandoFdisk(fdisk *FDisk, bufferSalida *bytes.Buffer) error {
 	}
 	defer archivo.Close()
 
-	bytesCapacidad, err := utils.ConvertirABytes(fdisk.capacidad, fdisk.unidad)
+	bytesCapacidad, err := Utils.ConvertirABytes(fdisk.capacidad, fdisk.unidad)
 	if err != nil {
 		fmt.Println("Error convirtiendo dimension:", err)
 		return err
@@ -166,7 +166,7 @@ func ejecutarComandoFdisk(fdisk *FDisk, bufferSalida *bytes.Buffer) error {
 func crearParticionPrimaria(archivo *os.File, fdisk *FDisk, bytesCapacidad int, bufferSalida *bytes.Buffer) error {
 	fmt.Fprintf(bufferSalida, "Construyendo particion primaria con dimension %d %s\n", fdisk.capacidad, fdisk.unidad)
 
-	var mbr estructuras.MBR
+	var mbr Estructuras.MBR
 	err := mbr.Decodificar(archivo)
 	if err != nil {
 		fmt.Println("Error deserializando el MBR:", err)
@@ -204,7 +204,7 @@ func crearParticionPrimaria(archivo *os.File, fdisk *FDisk, bytesCapacidad int, 
 // Generar una particion extendida
 func crearParticionExtendida(archivo *os.File, fdisk *FDisk, bytesCapacidad int, bufferSalida *bytes.Buffer) error {
 	fmt.Fprintf(bufferSalida, "Construyendo particion extendida con dimension %d %s\n", fdisk.capacidad, fdisk.unidad)
-	var mbr estructuras.MBR
+	var mbr Estructuras.MBR
 
 	// Deserializar la estructura MBR desde el archivo
 	err := mbr.Decodificar(archivo)
@@ -236,7 +236,7 @@ func crearParticionExtendida(archivo *os.File, fdisk *FDisk, bytesCapacidad int,
 	mbr.MbrPartitions[indiceParticion] = *particionDisponible
 
 	// Generar el primer EBR dentro de la particion extendida
-	err = estructuras.CrearYEscribirEBR(int32(inicioParticion), 0, fdisk.ajuste[0], fdisk.nombre, archivo)
+	err = Estructuras.CrearYEscribirEBR(int32(inicioParticion), 0, fdisk.ajuste[0], fdisk.nombre, archivo)
 	if err != nil {
 		return fmt.Errorf("error al crear el primer EBR en la particion extendida: %v", err)
 	}
@@ -254,7 +254,7 @@ func crearParticionExtendida(archivo *os.File, fdisk *FDisk, bytesCapacidad int,
 // Generar una particion logica
 func crearParticionLogica(archivo *os.File, fdisk *FDisk, bytesCapacidad int, bufferSalida *bytes.Buffer) error {
 	fmt.Fprintf(bufferSalida, "Construyendo particion logica con dimension %d %s\n", fdisk.capacidad, fdisk.unidad)
-	var mbr estructuras.MBR
+	var mbr Estructuras.MBR
 
 	err := mbr.Decodificar(archivo)
 	if err != nil {
@@ -262,7 +262,7 @@ func crearParticionLogica(archivo *os.File, fdisk *FDisk, bytesCapacidad int, bu
 	}
 
 	// Verificar si existe una particion extendida
-	var particionExtendida *estructuras.Particion
+	var particionExtendida *Estructuras.Particion
 	for i := range mbr.MbrPartitions {
 		if mbr.MbrPartitions[i].Part_type[0] == 'E' {
 			particionExtendida = &mbr.MbrPartitions[i]
@@ -274,7 +274,7 @@ func crearParticionLogica(archivo *os.File, fdisk *FDisk, bytesCapacidad int, bu
 		return errors.New("no se encontro una particion extendida en el disco")
 	}
 
-	ultimoEBR, err := estructuras.BuscarUltimoEBR(particionExtendida.Part_start, archivo)
+	ultimoEBR, err := Estructuras.BuscarUltimoEBR(particionExtendida.Part_start, archivo)
 	if err != nil {
 		return fmt.Errorf("error al buscar el ultimo EBR: %v", err)
 	}
@@ -306,7 +306,7 @@ func crearParticionLogica(archivo *os.File, fdisk *FDisk, bytesCapacidad int, bu
 	}
 
 	// Construir el nuevo EBR
-	nuevoEBR := estructuras.EBR{}
+	nuevoEBR := Estructuras.EBR{}
 	nuevoEBR.EstablecerEBR(fdisk.ajuste[0], int32(bytesCapacidad), nuevoInicioEBR, -1, fdisk.nombre)
 
 	// Escribir el nuevo EBR en el disco

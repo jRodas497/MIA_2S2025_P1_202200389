@@ -1,11 +1,11 @@
-package estructuras
+package Estructuras
 
 import (
 	"fmt"
 	"os"
 	"strings"
 
-	utils "backend/utils"
+	Utils "backend/Utils"
 )
 
 const DimensionBloque = 64
@@ -17,7 +17,7 @@ type FileBlock struct {
 
 // Codificar serializa la estructura FileBlock en un archivo binario en la posicion especificada
 func (fb *FileBlock) Codificar(archivo *os.File, desplazamiento int64) error {
-	err := utils.EscribirAArchivo(archivo, desplazamiento, fb.B_cont)
+	err := Utils.EscribirAArchivo(archivo, desplazamiento, fb.B_cont)
 	if err != nil {
 		return fmt.Errorf("error escribiendo FileBlock al archivo: %w", err)
 	}
@@ -26,7 +26,7 @@ func (fb *FileBlock) Codificar(archivo *os.File, desplazamiento int64) error {
 
 // Deserializa la estructura FileBlock desde un archivo binario en posicion especificada
 func (fb *FileBlock) Decodificar(archivo *os.File, desplazamiento int64) error {
-	err := utils.LeerDeArchivo(archivo, desplazamiento, &fb.B_cont)
+	err := Utils.LeerDeArchivo(archivo, desplazamiento, &fb.B_cont)
 	if err != nil {
 		return fmt.Errorf("error leyendo FileBlock desde archivo: %w", err)
 	}

@@ -1,8 +1,8 @@
-package analizador
+package Analizador
 
 import (
 	// comandos "MIA/BackEnd/comandos"
-	discos "backend/comandos/disk"
+	Disk "backend/Comandos/Disk"
 	// usuarios "MIA/BackEnd/comandos/usuarios"
 	"errors"
 	"fmt"
@@ -13,7 +13,7 @@ import (
 )
 
 // Funcion principal que procesa las entradas del usuario
-func Analizar(entrada string) (string, error) {
+func Analizador(entrada string) (string, error) {
 	// Detectar comentarios en la entrada
 	if strings.HasPrefix(strings.TrimSpace(entrada), "#") {
 		return fmt.Sprintf("Comentario procesado: %s", entrada), nil
@@ -46,28 +46,28 @@ func Analizar(entrada string) (string, error) {
 // Diccionario que asocia comandos con sus funciones correspondientes
 var mapaComandos = map[string]func([]string) (string, error){
 	"mkdisk": func(argumentos []string) (string, error) {
-		resultado, err := discos.ParserMkdisk(argumentos)
+		resultado, err := Disk.ParserMkdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
 
 	"rmdisk": func(argumentos []string) (string, error) {
-		resultado, err := discos.ParserRmdisk(argumentos)
+		resultado, err := Disk.ParserRmdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
 	/*
 			   "fdisk": func(argumentos []string) (string, error) {
-			       resultado, err := discos.ParserFdisk(argumentos)
+			       resultado, err := Disk.ParserFdisk(argumentos)
 			       return fmt.Sprintf("%v", resultado), err
 			   },
 			   "mount": func(argumentos []string) (string, error) {
-			       resultado, err := discos.ParserMount(argumentos)
+			       resultado, err := Disk.ParserMount(argumentos)
 			       return fmt.Sprintf("%v", resultado), err
 			   },
 
 		// mounted  //
 
 			   "mkfs": func(argumentos []string) (string, error) {
-			       resultado, err := discos.ParserMkfs(argumentos)
+			       resultado, err := Disk.ParserMkfs(argumentos)
 			       return fmt.Sprintf("%v", resultado), err
 			   },
 			   "rep": func(argumentos []string) (string, error) {
