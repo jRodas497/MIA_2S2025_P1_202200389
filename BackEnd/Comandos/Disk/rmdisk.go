@@ -13,7 +13,7 @@ type RmDisk struct {
 	ruta string // Ubicacion del disco a eliminar
 }
 
-/* AnalizadorRmdisk procesa el comando rmdisk
+/* Procesa el comando rmdisk
    Retorna el resultado de la operacion como cadena de texto */
 
 func ParserRmdisk(tokens []string) (string, error) {
