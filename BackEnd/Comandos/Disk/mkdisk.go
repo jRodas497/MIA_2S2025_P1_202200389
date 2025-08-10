@@ -16,7 +16,6 @@ import (
 	Utils "backend/Utils"
 )
 
-// Constantes  unit/fit
 const (
 	UnitK = "K"
 	UnitM = "M"
@@ -38,7 +37,7 @@ type MkDisk struct {
 
 func ParserMkdisk(tokens []string) (string, error) {
 	cmd := &MkDisk{}
-	var outputBuffer bytes.Buffer // Buffer para capturar los prints
+	var outputBuffer bytes.Buffer // Capturar los prints
 
 	args := strings.Join(tokens, " ")
 	re := regexp.MustCompile(`-size=\d+|-unit=[kKmM]|-fit=[bBfFwW]{2}|-path="[^"]+"|-path=[^\s]+`)

@@ -22,7 +22,7 @@ type FDisk struct {
 	nombre    string // Identificador de la particion
 }
 
-// AnalizadorFDisk procesa el comando fDisk y retorna los mensajes generados
+// Procesa el comando fDisk y retorna los mensajes generados
 func ParserFdisk(tokens []string) (string, error) {
 	var bufferSalida bytes.Buffer
 	cmd := &FDisk{}

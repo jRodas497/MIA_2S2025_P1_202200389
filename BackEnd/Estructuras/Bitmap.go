@@ -27,8 +27,7 @@ func (sb *SuperBlock) CrearBitMaps(archivo *os.File) error {
 }
 
 /*
-crearBitmap es una funcion auxiliar que escribe un bitmap en el archivo
-
+	Funcion auxiliar que escribe un bitmap en el archivo
 	Cada bloque o inodo esta representado por un bit
 */
 func (sb *SuperBlock) crearBitmap(archivo *os.File, inicio int32, cantidad int32, ocupado bool) error {

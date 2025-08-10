@@ -12,8 +12,8 @@ import (
 )
 
 /*
-Estructura principal del Master Boot Record
-Contiene metadatos del disco y tabla de particiones primarias/extendidas
+	Estructura principal del Master Boot Record
+	Contiene metadatos del disco y tabla de particiones primarias/extendidas
 */
 type MBR struct {
 	MbrSize          int32        // Capacidad total del disco en bytes
@@ -23,19 +23,19 @@ type MBR struct {
 	MbrPartitions    [4]Particion // Tabla de particiones (máximo 4 entradas)
 }
 
-// Codificar serializa la estructura MBR hacia el archivo
+// Serializa la estructura MBR hacia el archivo
 func (mbr *MBR) Codificar(archivo *os.File) error {
 	return Utils.EscribirAArchivo(archivo, 0, mbr) // Persistir MBR al inicio del archivo
 }
 
-// Decodificar reconstruye la estructura MBR desde el archivo
+// Reconstruye la estructura MBR desde el archivo
 func (mbr *MBR) Decodificar(archivo *os.File) error {
 	return Utils.LeerDeArchivo(archivo, 0, mbr) // Leer MBR desde el inicio del archivo
 }
 
 /*
-Localiza la primera partición disponible en la tabla
-Retorna: puntero a partición, offset calculado, índice en tabla
+	Localiza la primera partición disponible en la tabla
+	Retorna: puntero a partición, offset calculado, índice en tabla
 */
 func (mbr *MBR) ObtenerPrimeraParticionDisponible() (*Particion, int, int) {
 	// Calcular desplazamiento inicial considerando el MBR
@@ -54,8 +54,8 @@ func (mbr *MBR) ObtenerPrimeraParticionDisponible() (*Particion, int, int) {
 }
 
 /*
-Busca una partición específica por su identificador
-Parámetro: nombre de la partición a localizar
+	Busca una partición específica por su identificador
+	Parámetro: nombre de la partición a localizar
 */
 func (mbr *MBR) ObtenerParticionPorNombre(nombre string) (*Particion, int) {
 	for i, particion := range mbr.MbrPartitions {
@@ -96,8 +96,8 @@ func (mbr *MBR) VerificarParticionExtendida() bool {
 }
 
 /*
-Calcula el espacio libre restante en el disco
-Considera el MBR y todas las particiones asignadas
+	Calcula el espacio libre restante en el disco
+	Considera el MBR y todas las particiones asignadas
 */
 func (mbr *MBR) CalcularEspacioDisponible() (int32, error) {
 	capacidadTotal := mbr.MbrSize

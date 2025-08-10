@@ -15,7 +15,7 @@ type FileBlock struct {
 	// Total: 64 bytes
 }
 
-// Codificar serializa la estructura FileBlock en un archivo binario en la posicion especificada
+// Serializa la estructura FileBlock en un archivo binario en la posicion especificada
 func (fb *FileBlock) Codificar(archivo *os.File, desplazamiento int64) error {
 	err := Utils.EscribirAArchivo(archivo, desplazamiento, fb.B_cont)
 	if err != nil {
