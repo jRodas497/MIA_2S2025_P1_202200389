@@ -73,7 +73,7 @@ func ParserRmdisk(tokens []string) (string, error) {
 }
 
 func ejecutarEliminacionDisco(rmdisk *RmDisk, bufferSalida *bytes.Buffer) error {
-	fmt.Fprintln(bufferSalida, "============================= RMDISK ===============================")
+	fmt.Fprintln(bufferSalida, "---------------------------- RMDISK ----------------------------")
 	fmt.Fprintf(bufferSalida, "Procesando eliminacion del disco en: %s\n", rmdisk.ruta)
 
 	// Comprobar archivo exista en el sistema
@@ -88,6 +88,6 @@ func ejecutarEliminacionDisco(rmdisk *RmDisk, bufferSalida *bytes.Buffer) error 
 	}
 
 	fmt.Fprintf(bufferSalida, "Disco ubicado en %s eliminado correctamente.\n", rmdisk.ruta)
-	fmt.Fprintln(bufferSalida, "========================================================================")
+	fmt.Fprintln(bufferSalida, "--------------------------------------------")
 	return nil
 }

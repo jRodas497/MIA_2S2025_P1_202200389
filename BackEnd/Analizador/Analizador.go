@@ -3,7 +3,7 @@ package Analizador
 import (
 	// Forge "MIA/BackEnd/Comandos/Forge"
 	Disk "backend/Comandos/Disk"
-	// User "MIA/BackEnd/Comandos/User"
+	User "backend/Comandos/User"
 	"errors"
 	"fmt"
 	"os"
@@ -54,67 +54,71 @@ var mapaComandos = map[string]func([]string) (string, error){
 		resultado, err := Disk.ParserRmdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-	
+
 	"fdisk": func(argumentos []string) (string, error) {
 		resultado, err := Disk.ParserFdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-			   /*
-			   "mount": func(argumentos []string) (string, error) {
-			       resultado, err := Disk.ParserMount(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
 
-		// mounted  //
+	"mount": func(argumentos []string) (string, error) {
+		resultado, err := Disk.ParserMount(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
 
-			   "mkfs": func(argumentos []string) (string, error) {
-			       resultado, err := Disk.ParserMkfs(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "rep": func(argumentos []string) (string, error) {
-			       resultado, err := Forge.ParserRep(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "login": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserLogin(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "logout": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserLogout(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "mkgrp": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserMkgrp(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "rmgrp": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserRmgrp(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "mkusr": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserMkusr(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "rmusr": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserRmusr(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "chgrp": func(argumentos []string) (string, error) {
-			       resultado, err := User.ParserChgrp(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "mkfile": func(argumentos []string) (string, error) {
-			       resultado, err := Forge.ParserMkfile(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "mkdir": func(argumentos []string) (string, error) {
-			       resultado, err := Forge.ParserMkdir(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
-			   "cat": func(argumentos []string) (string, error) {
-			       resultado, err := Forge.ParserCat(argumentos)
-			       return fmt.Sprintf("%v", resultado), err
-			   },
+	// mounted  //
+
+	"mkfs": func(argumentos []string) (string, error) {
+		resultado, err := Disk.ParserMkfs(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"login": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserLogin(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"logout": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserLogout(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"mkgrp": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserMkgrp(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"rmgrp": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserRmgrp(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	/*
+	   "mkusr": func(argumentos []string) (string, error) {
+	       resultado, err := User.ParserMkusr(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
+	   "rmusr": func(argumentos []string) (string, error) {
+	       resultado, err := User.ParserRmusr(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
+	   "chgrp": func(argumentos []string) (string, error) {
+	       resultado, err := User.ParserChgrp(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
+	   "mkfile": func(argumentos []string) (string, error) {
+	       resultado, err := Forge.ParserMkfile(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
+	   "mkdir": func(argumentos []string) (string, error) {
+	       resultado, err := Forge.ParserMkdir(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
+	   "cat": func(argumentos []string) (string, error) {
+	       resultado, err := Forge.ParserCat(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
+	*/
+
+	/*
+	   "rep": func(argumentos []string) (string, error) {
+	       resultado, err := Forge.ParserRep(argumentos)
+	       return fmt.Sprintf("%v", resultado), err
+	   },
 	*/
 
 	"help": mostrarAyuda,

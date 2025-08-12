@@ -171,12 +171,12 @@ func FormatearSize(bytes int) string {
 	return fmt.Sprintf("%d bytes", bytes)
 }
 
-//	====================================================
-//  === UTILIDADES ===
+//	--------------------------------------------
+//  ---------------- UTILIDADES ----------------
 //	- ConvertirABytes: Convierte tamaños a bytes
 //	- ObtenerLetra: Asigna letras a rutas de discos
 //	- LeerDeArchivo/EscribirAArchivo: I/O binario
 //	- CrearDirectoriosPadre: Crea directorios
 //	- ValidarExtensionDisco: Valida extensiones .mia
 //	- FormatearSize: Formatea tamaños legibles
-//	========================================================
+//	--------------------------------------------

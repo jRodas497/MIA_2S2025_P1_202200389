@@ -19,7 +19,7 @@ type Mount struct {
 }
 
 // Comando mount, devuelve una instancia de MOUNT junto con buffer de salida
-func AnalizarMount(tokens []string) (string, error) {
+func ParserMount(tokens []string) (string, error) {
 	var bufferSalida bytes.Buffer
 	cmd := &Mount{}
 
@@ -73,7 +73,7 @@ func AnalizarMount(tokens []string) (string, error) {
 }
 
 func comandoMount(mount *Mount, bufferSalida *bytes.Buffer) error {
-	fmt.Fprintln(bufferSalida, "========================== MOUNT ==========================")
+	fmt.Fprintln(bufferSalida, "---------------------------- MOUNT ----------------------------")
 
 	// Verificar la existencia del archivo
 	archivo, err := os.OpenFile(mount.ruta, os.O_RDWR, 0644)
@@ -127,7 +127,7 @@ func comandoMount(mount *Mount, bufferSalida *bytes.Buffer) error {
 	for id, ruta := range Global.ParticionesMontadas {
 		fmt.Fprintf(bufferSalida, "ID: %s | Ruta: %s\n", id, ruta)
 	}
-	fmt.Fprintln(bufferSalida, "===========================================================")
+	fmt.Fprintln(bufferSalida, "--------------------------------------------")
 
 	return nil
 }
