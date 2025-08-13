@@ -1,7 +1,7 @@
 package Estructuras
 
 type Contenido struct {
-	b_nombre    [12]byte //  Nombre archivo o carpeta
+	b_name      [12]byte //  Nombre archivo o carpeta
 	b_inex_nodo int64    //  Apuntador de inodo del archivo o carpeta
 }
 
