@@ -6,7 +6,7 @@ import "fmt"
 type Usuario struct {
 	Id     string //  Identificador único del usuario, si es 0 está eliminado
 	Tipo   string //  Tipo de entidad, en este caso "U" para usuarios
-	Rol    string //  Rol al que pertenece el usuario
+	Grupo  string //  Grupo al que pertenece el usuario
 	Nombre string //  Nombre del usuario
 	Pass   string //  Contraseña del usuario
 	Estado bool   //  Indica si el usuario está activo o eliminado
@@ -17,7 +17,7 @@ func NuevoUsuario(id, rol, nombre, pass string) *Usuario {
 }
 
 func (u *Usuario) ToString() string {
-	return fmt.Sprintf("%s,%s,%s,%s,%s", u.Id, u.Tipo, u.Rol, u.Nombre, u.Pass)
+	return fmt.Sprintf("%s,%s,%s,%s,%s", u.Id, u.Tipo, u.Grupo, u.Nombre, u.Pass)
 }
 
 //  Elimina y cambia el ID a "0" | desactiva el estado

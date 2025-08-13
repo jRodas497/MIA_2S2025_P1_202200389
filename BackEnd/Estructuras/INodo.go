@@ -56,17 +56,17 @@ func (inodo *INodo) ActualizarTiempoPermisos() {
 
 // Imprimir atributos del inodo
 func (inodo *INodo) Imprimir() {
-    tiempoAcceso := time.Unix(int64(inodo.I_atime), 0)
-    tiempoPermisos := time.Unix(int64(inodo.I_ctime), 0)
-    tiempoModificacion := time.Unix(int64(inodo.I_mtime), 0)
+	tiempoAcceso := time.Unix(int64(inodo.I_atime), 0)
+	tiempoPermisos := time.Unix(int64(inodo.I_ctime), 0)
+	tiempoModificacion := time.Unix(int64(inodo.I_mtime), 0)
 
-    fmt.Printf("UID propietario: %d\n", inodo.I_uid)
-    fmt.Printf("GID grupo: %d\n", inodo.I_gid)
-    fmt.Printf("Dimension archivo: %d bytes\n", inodo.I_size)
-    fmt.Printf("Ultimo acceso: %s\n", tiempoAcceso.Format(time.RFC3339))
-    fmt.Printf("Ultimo cambio de permisos: %s\n", tiempoPermisos.Format(time.RFC3339))
-    fmt.Printf("Ultima modificacion: %s\n", tiempoModificacion.Format(time.RFC3339))
-    fmt.Printf("Bloques asignados: %v\n", inodo.I_block)
-    fmt.Printf("Tipo de elemento: %s\n", string(inodo.I_type[:]))
-    fmt.Printf("Permisos: %s\n", string(inodo.I_perm[:]))
+	fmt.Printf("UID propietario: %d\n", inodo.I_uid)
+	fmt.Printf("GID grupo: %d\n", inodo.I_gid)
+	fmt.Printf("Dimension archivo: %d bytes\n", inodo.I_size)
+	fmt.Printf("Ultimo acceso: %s\n", tiempoAcceso.Format(time.RFC3339))
+	fmt.Printf("Ultimo cambio de permisos: %s\n", tiempoPermisos.Format(time.RFC3339))
+	fmt.Printf("Ultima modificacion: %s\n", tiempoModificacion.Format(time.RFC3339))
+	fmt.Printf("Bloques asignados: %v\n", inodo.I_block)
+	fmt.Printf("Tipo de elemento: %s\n", string(inodo.I_type[:]))
+	fmt.Printf("Permisos: %s\n", string(inodo.I_perm[:]))
 }

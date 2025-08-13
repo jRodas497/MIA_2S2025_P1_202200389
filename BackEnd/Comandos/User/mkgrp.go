@@ -49,7 +49,7 @@ func ParserMkgrp(tokens []string) (string, error) {
 }
 
 func comandoMkgrp(mkgrp *MKGRP, bufferSalida *bytes.Buffer) error {
-	fmt.Fprintln(bufferSalida, "======================= MKGRP =======================")
+	fmt.Fprintln(bufferSalida, "---------------------------- MKGRP ----------------------------")
 
 	// Verificar si hay una sesion activa y si el usuario es root
 	if !Global.VerificarSesionActiva() {

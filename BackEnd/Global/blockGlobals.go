@@ -14,7 +14,7 @@ func LeerBloquesArchivo(archivo *os.File, sb *Estructuras.SuperBlock, inodo *Est
 
 	for _, indiceBloques := range inodo.I_block {
 		if indiceBloques == -1 {
-			break 
+			break
 		}
 
 		desplazamientoBloque := int64(sb.S_block_start + indiceBloques*int32(sb.S_block_size))
@@ -228,16 +228,16 @@ func buscarLineaEnArchivoUsuarios(contenido string, nombre, tipoEntidad string) 
 		campos := strings.Split(linea, ",")
 		if len(campos) < 3 {
 			// Ignorar lineas mal formadas
-			continue 
+			continue
 		}
 
 		// Determinar si es un grupo o un usuario segun el tipoEntidad
 		if tipoEntidad == "G" && len(campos) == 3 {
 			// Crear instancia de Grupo
-			grupo := Estructuras.NuevoGrupo(campos[0], campos[2]) 
+			grupo := Estructuras.NuevoGrupo(campos[0], campos[2])
 			if grupo.Tipo == tipoEntidad && grupo.Grupo == nombre {
 				// Devolver la linea y el indice
-				return grupo.ToString(), i, nil 
+				return grupo.ToString(), i, nil
 			}
 		} else if tipoEntidad == "U" && len(campos) == 5 {
 			// Es un usuario

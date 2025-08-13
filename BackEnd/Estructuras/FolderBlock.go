@@ -7,20 +7,20 @@ import (
 	Utils "backend/Utils"
 )
 
-/*  Representa un bloque de carpeta de 4 contenidos  */
+// Representa un bloque de carpeta de 4 contenidos
 type FolderBlock struct {
 	/*  Total: 64 bytes  */
-	B_cont [4]FolderContent // 4 * 16 = 64 bytes
+	B_cont [4]FolderContent
 }
 
-/*  Representa el contenido dentro de un bloque de carpeta  */
+// Representa el contenido dentro de un bloque de carpeta 
 type FolderContent struct {
 	/*  Total: 16 bytes  */
 	B_name  [12]byte
 	B_inodo int32
 }
 
-/*  Serializa la estructura FolderBlock en un archivo binario en la posicion especificada  */
+// Serializa la estructura FolderBlock en un archivo binario en la posicion especificada
 func (bc *FolderBlock) Codificar(archivo *os.File, desplazamiento int64) error {
 	err := Utils.EscribirAArchivo(archivo, desplazamiento, bc)
 	if err != nil {
@@ -29,7 +29,7 @@ func (bc *FolderBlock) Codificar(archivo *os.File, desplazamiento int64) error {
 	return nil
 }
 
-/*  Decodificar deserializa la estructura FolderBlock desde un archivo binario en la posicion especificada  */
+// Deserializa la estructura FolderBlock desde un archivo binario en la posicion especificada
 func (bc *FolderBlock) Decodificar(archivo *os.File, desplazamiento int64) error {
 	err := Utils.LeerDeArchivo(archivo, desplazamiento, bc)
 	if err != nil {
@@ -38,7 +38,6 @@ func (bc *FolderBlock) Decodificar(archivo *os.File, desplazamiento int64) error
 	return nil
 }
 
-/*  Imprimir muestra los atributos del bloque de carpeta  */
 func (bc *FolderBlock) Imprimir() {
 	for i, contenido := range bc.B_cont {
 		nombre := string(contenido.B_name[:])
