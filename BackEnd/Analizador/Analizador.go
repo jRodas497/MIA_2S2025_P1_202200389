@@ -1,15 +1,16 @@
 package Analizador
 
 import (
-	// Forge "MIA/BackEnd/Comandos/Forge"
-	Disk "backend/Comandos/Disk"
-	User "backend/Comandos/User"
 	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"runtime"
 	"strings"
+
+	Disk "backend/Comandos/Disk"
+	Forge "backend/Comandos/Forge"
+	User "backend/Comandos/User"
 )
 
 // Funcion principal que procesa las entradas del usuario
@@ -87,38 +88,35 @@ var mapaComandos = map[string]func([]string) (string, error){
 		resultado, err := User.ParserRmgrp(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
+	"mkusr": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserMkusr(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"rmusr": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserRmusr(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"chgrp": func(argumentos []string) (string, error) {
+		resultado, err := User.ParserChgrp(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"mkdir": func(argumentos []string) (string, error) {
+		resultado, err := Forge.ParserMkdir(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"mkfile": func(argumentos []string) (string, error) {
+		resultado, err := Forge.ParserMkfile(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
+	"cat": func(argumentos []string) (string, error) {
+		resultado, err := Forge.ParserCat(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
 	/*
-	   "mkusr": func(argumentos []string) (string, error) {
-	       resultado, err := User.ParserMkusr(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
-	   "rmusr": func(argumentos []string) (string, error) {
-	       resultado, err := User.ParserRmusr(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
-	   "chgrp": func(argumentos []string) (string, error) {
-	       resultado, err := User.ParserChgrp(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
-	   "mkfile": func(argumentos []string) (string, error) {
-	       resultado, err := Forge.ParserMkfile(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
-	   "mkdir": func(argumentos []string) (string, error) {
-	       resultado, err := Forge.ParserMkdir(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
-	   "cat": func(argumentos []string) (string, error) {
-	       resultado, err := Forge.ParserCat(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
-	*/
-
-	/*
-	   "rep": func(argumentos []string) (string, error) {
-	       resultado, err := Forge.ParserRep(argumentos)
-	       return fmt.Sprintf("%v", resultado), err
-	   },
+	"rep": func(argumentos []string) (string, error) {
+		resultado, err := Forge.ParserRep(argumentos)
+		return fmt.Sprintf("%v", resultado), err
+	},
 	*/
 
 	"help": mostrarAyuda,
@@ -168,11 +166,11 @@ ADMINISTRACION DE USUARIOS:
   Sintaxis: chgrp -user=usuario1 -grp=usuarios
 
 MANEJO DE ARCHIVOS:
-- mkfile: Crea un nuevo archivo
-  Sintaxis: mkfile [parametros]
-
 - mkdir: Genera un directorio
   Sintaxis: mkdir [parametros]
+
+- mkfile: Crea un nuevo archivo
+  Sintaxis: mkfile [parametros]
 
 - cat: Muestra el contenido de archivos
   Sintaxis: cat [parametros]

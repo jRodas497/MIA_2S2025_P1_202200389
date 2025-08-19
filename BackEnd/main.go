@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log"
 	"strings"
-	
+
 	Analizador "backend/Analizador"
 
 	"github.com/gofiber/fiber/v2"
@@ -20,7 +20,6 @@ func main() {
 
 	// Definir la ruta POST para recibir el comando del usuario
 	app.Post("/mia", func(c *fiber.Ctx) error {
-
 
 		// ESTRUCTURA DE LA SOLICITUD DEL JSON A TRAVES DE API
 		type Solicitud struct {
@@ -39,7 +38,7 @@ func main() {
 
 		// Comando del cuerpo de la solicitud
 		entrada := sol.Comando
-		fmt.Println("Entrada: ", entrada)
+		fmt.Println("Entr	ada: ", entrada)
 
 		// Separar el comando en lineas
 		lineas := strings.Split(entrada, "\n")
@@ -54,10 +53,8 @@ func main() {
 				continue
 			}
 
-			// Analizar la linea
 			resultado, err := Analizador.Analizador(linea)
 			if err != nil {
-				// En caso de error se almacena el mensaje de error 
 				resultado = fmt.Sprintf("Error: %s", err.Error())
 			}
 
@@ -71,6 +68,6 @@ func main() {
 		})
 	})
 
-	// Iniciar el servidor en el puerto 3000
+	// Server en puerto 3000
 	log.Fatal(app.Listen(":3000"))
 }
