@@ -15,7 +15,6 @@ import (
 
 // Funcion principal que procesa las entradas del usuario
 func Analizador(entrada string) (string, error) {
-	// Detectar comentarios en la entrada
 	if strings.HasPrefix(strings.TrimSpace(entrada), "#") {
 		return fmt.Sprintf("Comentario procesado: %s", entrada), nil
 	}
@@ -35,6 +34,8 @@ func Analizador(entrada string) (string, error) {
 			return limpiarTerminal()
 		case "exit":
 			os.Exit(0)
+		case "help":
+			return mostrarAyuda(nil)
 		}
 
 		return "", fmt.Errorf("comando no reconocido: %s", tokens[0])
@@ -50,24 +51,22 @@ var mapaComandos = map[string]func([]string) (string, error){
 		resultado, err := Disk.ParserMkdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-
 	"rmdisk": func(argumentos []string) (string, error) {
 		resultado, err := Disk.ParserRmdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-
 	"fdisk": func(argumentos []string) (string, error) {
 		resultado, err := Disk.ParserFdisk(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-
 	"mount": func(argumentos []string) (string, error) {
 		resultado, err := Disk.ParserMount(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-
-	// mounted  //
-
+	"mounted": func(args []string) (string, error) {
+		result, err := Disk.ParserMounted(args)
+		return fmt.Sprintf("%v", result), err
+	},
 	"mkfs": func(argumentos []string) (string, error) {
 		resultado, err := Disk.ParserMkfs(argumentos)
 		return fmt.Sprintf("%v", resultado), err
@@ -112,12 +111,10 @@ var mapaComandos = map[string]func([]string) (string, error){
 		resultado, err := Forge.ParserCat(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-	/*
 	"rep": func(argumentos []string) (string, error) {
 		resultado, err := Forge.ParserRep(argumentos)
 		return fmt.Sprintf("%v", resultado), err
 	},
-	*/
 
 	"help": mostrarAyuda,
 }
@@ -139,6 +136,8 @@ GESTION DE DISCOS:
 
 - mount: Monta una particion en el sistema
   Sintaxis: mount -path="/ruta/archivo.mia" -name="Particion1"
+
+- mounted: Lista las particiones montadas
 
 - mkfs: Aplica formato a una particion
   Sintaxis: mkfs -id=vd1 -type=full
@@ -186,6 +185,7 @@ HERRAMIENTAS ADICIONALES:
 - help: Presenta esta informacion de ayuda
 
 `
+	print(mensajeAyuda)
 	return mensajeAyuda, nil
 }
 

@@ -6,11 +6,6 @@ import (
 	"os"
 )
 
-/*
-	Representa la estructura del Extended Boot Record
-	Utilizada para manejar particiones lógicas dentro de una partición extendida
-*/
-
 type EBR struct {
 	Ebr_mount [1]byte  // Estado de montaje de la partición
 	Ebr_fit   [1]byte  // Algoritmo de ajuste: BF, FF, WF
@@ -19,11 +14,6 @@ type EBR struct {
 	Ebr_next  int32    // Puntero al próximo EBR (-1 si es el último)
 	Ebr_name  [16]byte // Identificador de la partición
 }
-
-/*
-	Configura todos los atributos del EBR con los valores proporcionados
-	Parámetros: ajuste, capacidad, inicio, siguiente, nombre
-*/
 
 func (e *EBR) EstablecerEBR(ajuste byte, capacidad int32, inicio int32, siguiente int32, nombre string) {
 	fmt.Println("=== Configurando nuevo EBR ===")
@@ -47,11 +37,6 @@ func (e *EBR) EstablecerEBR(ajuste byte, capacidad int32, inicio int32, siguient
 func (e *EBR) Codificar(archivo *os.File, posicion int64) error {
 	return Utils.EscribirAArchivo(archivo, posicion, e)
 }
-
-/*
-	Determina dónde debería ubicarse el siguiente EBR
-	Valida que esté dentro de los límites de la partición extendida
-*/
 
 func (e *EBR) CalcularInicioSiguienteEBR(inicioParticionExtendida int32, capacidadParticionExtendida int32) (int32, error) {
 	fmt.Printf(">>> Procesando cálculo del siguiente EBR <<<\n")
@@ -92,44 +77,38 @@ func (e *EBR) Imprimir() {
 		e.Ebr_mount[0], e.Ebr_fit[0], e.Ebr_start, e.Ebr_size, e.Ebr_next, string(e.Ebr_name[:]))
 }
 
-/*
-	Reconstruye un EBR desde datos almacenados en archivo
-	Incluye validaciones de rango y consistencia
-*/
-
-func Decodificar(archivo *os.File, posicion int64) (*EBR, error) {
-	ebr := &EBR{}
+func (ebr *EBR) Decodificar(archivo *os.File, posicion int64) error {
 
 	// Obtener metadatos del archivo para validaciones
 	infoArchivo, err := archivo.Stat()
 	if err != nil {
-		return nil, fmt.Errorf("fallo al acceder a metadatos del archivo: %v", err)
+		return fmt.Errorf("fallo al acceder a metadatos del archivo: %v", err)
 	}
 
 	// Validar que la posición sea accesible
 	if posicion < 0 || posicion >= infoArchivo.Size() {
-		return nil, fmt.Errorf("ubicación %d inaccesible para lectura de EBR", posicion)
+		return fmt.Errorf("ubicación %d inaccesible para lectura de EBR", posicion)
 	}
 
 	err = Utils.LeerDeArchivo(archivo, posicion, ebr)
 	if err != nil {
-		return nil, err
+		return err
 	}
 
 	fmt.Printf("EBR recuperado correctamente desde posición %d\n", posicion)
-	return ebr, nil
+	return nil
 }
 
 // Extrae un EBR específico desde una ubicación determinada del archivo
 func LeerEBR(inicio int32, archivo *os.File) (*EBR, error) {
 	fmt.Printf("Extrayendo EBR desde posición: %d\n", inicio)
-	return Decodificar(archivo, int64(inicio))
+	ebr := &EBR{}
+	err := ebr.Decodificar(archivo, int64(inicio))
+	if err != nil {
+		return nil, err
+	}
+	return ebr, nil
 }
-
-/*
-	Recorre la cadena enlazada de EBRs hasta encontrar el último elemento
-	Útil para agregar nuevas particiones lógicas
-*/
 
 func BuscarUltimoEBR(inicio int32, archivo *os.File) (*EBR, error) {
 	fmt.Printf("Iniciando búsqueda del último EBR desde: %d\n", inicio)
@@ -159,11 +138,6 @@ func BuscarUltimoEBR(inicio int32, archivo *os.File) (*EBR, error) {
 	return ebrActual, nil
 }
 
-/*
-	Función integral que construye un EBR y lo persiste en disco
-	Combina creación, configuración y escritura en una sola operación
-*/
-
 func CrearYEscribirEBR(inicio int32, capacidad int32, ajuste byte, nombre string, archivo *os.File) error {
 	fmt.Printf("Construyendo y persistiendo EBR en posición: %d\n", inicio)
 
@@ -171,4 +145,30 @@ func CrearYEscribirEBR(inicio int32, capacidad int32, ajuste byte, nombre string
 	ebr.EstablecerEBR(ajuste, capacidad, inicio, -1, nombre)
 
 	return ebr.Codificar(archivo, int64(inicio))
+}
+
+// Sobrescribir sobrescribe el espacio de la partición lógica (EBR) con ceros
+func (e *EBR) Sobrescribir(archivo *os.File) error {
+	// Verificar si el EBR tiene un tamaño válido
+	if e.Ebr_size <= 0 {
+		return fmt.Errorf("el tamaño del EBR es inválido o cero")
+	}
+
+	// Posicionarse en el inicio del EBR (donde comienza la partición lógica)
+	_, err := archivo.Seek(int64(e.Ebr_start), 0)
+	if err != nil {
+		return fmt.Errorf("error al mover el puntero del archivo a la posición del EBR: %v", err)
+	}
+
+	// Crear un buffer de ceros del tamaño de la partición lógica
+	ceros := make([]byte, e.Ebr_size)
+
+	// Escribir los ceros en el archivo
+	_, err = archivo.Write(ceros)
+	if err != nil {
+		return fmt.Errorf("error al sobrescribir el espacio del EBR: %v", err)
+	}
+
+	fmt.Printf("Espacio de la partición lógica (EBR) en posición %d sobrescrito con ceros.\n", e.Ebr_start)
+	return nil
 }

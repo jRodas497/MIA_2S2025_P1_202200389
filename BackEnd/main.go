@@ -25,7 +25,6 @@ func main() {
 		type Solicitud struct {
 			Comando string `json:"comando"`
 		}
-		// ESTRUCTURA DE LA SOLICITUD DEL JSON A TRAVES DE API
 
 		var sol Solicitud
 
@@ -36,9 +35,8 @@ func main() {
 			})
 		}
 
-		// Comando del cuerpo de la solicitud
 		entrada := sol.Comando
-		fmt.Println("Entr	ada: ", entrada)
+		fmt.Println("Entrada: ", entrada)
 
 		// Separar el comando en lineas
 		lineas := strings.Split(entrada, "\n")
@@ -48,7 +46,6 @@ func main() {
 
 		// Analizar cada linea
 		for _, linea := range lineas {
-			// Ignorar lineas vacias
 			if strings.TrimSpace(linea) == "" {
 				continue
 			}
@@ -58,11 +55,9 @@ func main() {
 				resultado = fmt.Sprintf("Error: %s", err.Error())
 			}
 
-			// Acumular los resultados
 			resultados = append(resultados, resultado)
 		}
 
-		// Devolver una respuesta JSON con la lista de resultados
 		return c.JSON(fiber.Map{
 			"resultados": resultados,
 		})

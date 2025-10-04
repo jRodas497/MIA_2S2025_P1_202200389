@@ -18,26 +18,24 @@ type Mount struct {
 	nombre string
 }
 
-// Comando mount, devuelve una instancia de MOUNT junto con buffer de salida
 func ParserMount(tokens []string) (string, error) {
 	var bufferSalida bytes.Buffer
 	cmd := &Mount{}
 
 	argumentos := strings.Join(tokens, " ")
-	re := regexp.MustCompile(`-path="[^"]+"|-path=[^\s]+|-name="[^"]+"|-name=[^\s]+`)
-	coincidencias := re.FindAllString(argumentos, -1)
+	patron := regexp.MustCompile(`-path="[^"]+"|-path=[^\s]+|-name="[^"]+"|-name=[^\s]+`)
+	coincidencias := patron.FindAllString(argumentos, -1)
 
 	for _, coincidencia := range coincidencias {
-		clavValor := strings.SplitN(coincidencia, "=", 2)
-		if len(clavValor) != 2 {
+		claveValor := strings.SplitN(coincidencia, "=", 2)
+		if len(claveValor) != 2 {
 			return "", fmt.Errorf("formato de parametro invalido: %s", coincidencia)
 		}
-		clave, valor := strings.ToLower(clavValor[0]), clavValor[1]
+		clave, valor := strings.ToLower(claveValor[0]), claveValor[1]
 		if strings.HasPrefix(valor, "\"") && strings.HasSuffix(valor, "\"") {
 			valor = strings.Trim(valor, "\"")
 		}
 
-		// Parametros
 		switch clave {
 		case "-path":
 			if valor == "" {
@@ -61,85 +59,81 @@ func ParserMount(tokens []string) (string, error) {
 		return "", errors.New("faltan parametros requeridos: -name")
 	}
 
-	// Comando mount | Capturar los mensajes importantes en el buffer
-	err := comandoMount(cmd, &bufferSalida)
+	err := ejecutarComandoMount(cmd, &bufferSalida)
 	if err != nil {
 		fmt.Println("Error:", err)
 		return "", err
 	}
 
-	// Retornar los mensajes importantes al frontend
 	return bufferSalida.String(), nil
 }
 
-func comandoMount(mount *Mount, bufferSalida *bytes.Buffer) error {
-	fmt.Fprintln(bufferSalida, "---------------------------- MOUNT ----------------------------")
+func ejecutarComandoMount(mount *Mount, bufferSalida *bytes.Buffer) error {
+	fmt.Fprintln(bufferSalida, "========================== MOUNT ==========================")
 
-	// Verificar la existencia del archivo
 	archivo, err := os.OpenFile(mount.ruta, os.O_RDWR, 0644)
 	if err != nil {
 		return fmt.Errorf("error abriendo el archivo del disco en la ruta: %s: %v", mount.ruta, err)
 	}
 	defer archivo.Close()
 
-	// Leer el MBR del disco
 	var mbr Estructuras.MBR
-	err = mbr.Decodificar(archivo)
-	if err != nil {
+	if err := mbr.Decodificar(archivo); err != nil {
 		return fmt.Errorf("error deserializando el MBR: %v", err)
 	}
 
-	// Buscar la particion con el nombre especificado
 	particion, indiceParticion := mbr.ObtenerParticionPorNombre(mount.nombre)
 	if particion == nil {
-		return fmt.Errorf("error: la particion '%s' no existe en el disco", mount.nombre)
+		return fmt.Errorf("error: la partición '%s' no existe en el disco", mount.nombre)
 	}
 
-	// Verificar si la particion ya esta montada
-	for id, rutaMontada := range Global.ParticionesMontadas {
-		if rutaMontada == mount.ruta && strings.Contains(id, mount.nombre) {
-			return fmt.Errorf("error: la particion '%s' ya esta montada con ID: %s", mount.nombre, id)
-		}
+	if err := verificarParticionYaMontada(mount); err != nil {
+		return err
 	}
 
-	// ID para la particion
 	idParticion, err := GenerarIdParticion(mount, indiceParticion)
 	if err != nil {
-		return fmt.Errorf("error generando el ID de la particion: %v", err)
+		return fmt.Errorf("error generando el ID de la partición: %v", err)
 	}
 
-	// Particion montada en lista de particiones montadas globales
 	Global.ParticionesMontadas[idParticion] = mount.ruta
-
-	// Actualizar la particion como montada en el MBR
 	particion.MontarParticion(indiceParticion, idParticion)
 	mbr.MbrPartitions[indiceParticion] = *particion
 
-	// Guardar los cambios en el MBR de vuelta en el disco
-	err = mbr.Codificar(archivo)
-	if err != nil {
+	if err := mbr.Codificar(archivo); err != nil {
 		return fmt.Errorf("error serializando el MBR de vuelta al disco: %v", err)
 	}
 
-	// Mostrar el estado de las particiones montadas
-	fmt.Fprintf(bufferSalida, "Particion '%s' con ID: %s\n", mount.nombre, idParticion)
-	fmt.Fprintln(bufferSalida, "\n Particiones Montadas: ")
+	imprimirParticionesMontadas(bufferSalida, mount.nombre, idParticion)
+	return nil
+}
+
+func imprimirParticionesMontadas(bufferSalida *bytes.Buffer, nombreParticion string, idParticion string) {
+	fmt.Fprintf(bufferSalida, "Partición '%s' montada correctamente con ID: %s\n", nombreParticion, idParticion)
+	fmt.Fprintln(bufferSalida, "\n=== Particiones Montadas ===")
 	for id, ruta := range Global.ParticionesMontadas {
 		fmt.Fprintf(bufferSalida, "ID: %s | Ruta: %s\n", id, ruta)
 	}
-	fmt.Fprintln(bufferSalida, "--------------------------------------------")
+	fmt.Fprintln(bufferSalida, "===========================================================")
+}
 
+func verificarParticionYaMontada(mount *Mount) error {
+	for id, rutaMontada := range Global.ParticionesMontadas {
+		if rutaMontada == mount.ruta && strings.Contains(id, mount.nombre) {
+			return fmt.Errorf("error: la partición '%s' ya está montada con ID: %s", mount.nombre, id)
+		}
+	}
 	return nil
 }
 
 // Genera un ID unico para la particion montada
 func GenerarIdParticion(mount *Mount, indiceParticion int) (string, error) {
-	ultimosDos := Global.Carnet[len(Global.Carnet)-2:]
+	ultimosDosDiigtos := Global.Carnet[len(Global.Carnet)-2:]
 	letra, err := Utils.ObtenerLetra(mount.ruta)
 	if err != nil {
 		return "", err
 	}
 
-	idParticion := fmt.Sprintf("%s%d%s", ultimosDos, indiceParticion+1, letra)
+	idParticion := fmt.Sprintf("%s%d%s", ultimosDosDiigtos, indiceParticion+1, letra)
 	return idParticion, nil
 }

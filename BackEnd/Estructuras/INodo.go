@@ -39,9 +39,6 @@ func (inodo *INodo) Decodificar(archivo *os.File, desplazamiento int64) error {
 	return nil
 }
 
-/*	Actualizar I_mtime con el tiempo actual en segundos.
-	Registrar la última modificación realizada al inodo  */
-
 func (inodo *INodo) ActualizarTiempoAcceso() {
 	inodo.I_atime = float32(time.Now().Unix())
 }
